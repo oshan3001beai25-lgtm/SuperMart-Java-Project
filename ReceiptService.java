@@ -1,0 +1,6 @@
+package supermarket.service;
+
+import supermarket.model.*; import java.time.format.DateTimeFormatter;
+public class ReceiptService {
+    public Receipt generate(Bill b,Payment p){StringBuilder s=new StringBuilder();s.append("\n=============== SUPERMART ===============\n");s.append("        Thank you for shopping!\n");s.append("------------------------------------------\n");s.append("Bill: ").append(b.getBillNumber()).append("\nDate: ").append(b.getCreatedAt().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"))).append("\nCashier: ").append(b.getCashierName()).append("\n");s.append("------------------------------------------\n");s.append(String.format("%-22s %3s %9s%n","Item","Qty","Amount"));for(BillItem i:b.getItems())s.append(String.format("%-22s %3d %9.2f%n",i.getName().substring(0,Math.min(22,i.getName().length())),i.getQuantity(),i.getLineTotal()));s.append("------------------------------------------\n");s.append(String.format("Subtotal:             Rs.%.2f%nDiscount:             -Rs.%.2f%nGST:                   Rs.%.2f%nTOTAL:                 Rs.%.2f%n",b.getSubtotal(),b.getDiscount(),b.getGst(),b.getTotal()));s.append("Payment: ").append(p.getMethod()).append(" / ").append(p.getStatus()).append("\n");s.append("==========================================\n");return new Receipt(s.toString());}
+}
